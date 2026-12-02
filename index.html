@@ -133,7 +133,8 @@ async function importData(d){
 function boot(){
  if(FIREBASE_CONFIG.apiKey.startsWith("PASTE")){gate("Setup needed","The Firebase web API key has not been added to this file yet.");return}
  firebase.initializeApp(FIREBASE_CONFIG);authObj=firebase.auth();db=firebase.firestore();
- const signIn=()=>authObj.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert("Sign-in failed: "+e.message));
+ let busy=false;const signIn=()=>{if(busy)return;busy=true;const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});authObj.signInWithPopup(prov).catch(e=>{if(["auth/popup-blocked","auth/cancelled-popup-request","auth/popup-closed-by-user","auth/operation-not-supported-in-this-environment"].includes(e.code)){return authObj.signInWithRedirect(prov)}alert("Sign-in failed: "+e.message)}).finally(()=>{busy=false})};
+ authObj.getRedirectResult().catch(e=>alert("Sign-in failed: "+e.message));
  authObj.onAuthStateChanged(u=>{
   unsubs.forEach(f=>f());unsubs=[];role=null;ceoUnlocked=false;
   if(!u){gate("Sign in","Sign in with your Mwendis Agro Trade Google account.","Sign in with Google",signIn);return}
