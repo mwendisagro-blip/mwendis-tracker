@@ -91,7 +91,7 @@ function listen(){
   unsubs.push(db.collection("col_"+col).onSnapshot(q=>{
    if(q.metadata.hasPendingWrites)return;
    const old={};data[col].forEach(r=>old[r.id]=r);
-   data[col]=q.docs.map(d=>{const r=d.data();r.id=r.id||d.id;if(old[r.id]&&old[r.id]._open)r._open=true;return r}).sort((x,y)=>(x.created||0)-(y.created||0));
+   data[col]=q.docs.map(d=>{const nr=d.data();nr.id=nr.id||d.id;const o=old[nr.id];if(o){Object.keys(o).forEach(k=>{if(k!=="_open"&&!(k in nr))delete o[k]});Object.assign(o,nr);return o}return nr}).sort((x,y)=>(x.created||0)-(y.created||0));
    snap[col]={};data[col].forEach(r=>snap[col][r.id]=JSON.stringify(clean(r)));
    setStatus("· saved online");redraw();
   },e=>{console.error(e);setStatus("· cannot read data")}));
