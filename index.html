@@ -74,7 +74,7 @@ const T={
 };
 const FIREBASE_CONFIG={apiKey:"AIzaSyCUClNtfQILI5rit-_oTSZ8x4s1c7Q2fzk",authDomain:"mwendis-agro-trade-ff406.firebaseapp.com",projectId:"mwendis-agro-trade-ff406",storageBucket:"mwendis-agro-trade-ff406.firebasestorage.app",messagingSenderId:"441592206325",appId:"1:441592206325:web:7da6935f8c5554a08306bc"};
 const DRIVE_UPLOAD_URL="https://script.google.com/macros/s/AKfycbwBzQSfKV4LIKLONHOFJLsTDS2SzQLylflYdsc8CLcfuajzuiHGhkcbNP7dL321hZ0Ouw/exec";
-const CEO_EMAIL="mwendisagro@gmail.com",BDM_EMAIL="gitarianne97@gmail.com";
+const CEO_EMAIL="mwendisagro@gmail.com",BDM_EMAIL="gitarianne97@gmail.com",TEST_EMAIL="pjkhimanie@gmail.com";
 let data={buyers:[],farms:[],activity:[],marketing:[],weekly:[],monthly:[],digital:[],actions:[],costs:[],feedback:[]},tab="dash",speech=null,dictating=false,ceoUnlocked=false;
 const COLS=Object.keys(data);let role=null,db=null,authObj=null,snap={},unsubs=[];
 const setStatus=t=>{const e=document.getElementById("st");if(e)e.textContent=t};
@@ -139,7 +139,7 @@ function boot(){
   unsubs.forEach(f=>f());unsubs=[];role=null;ceoUnlocked=false;
   if(!u){gate("Sign in","Sign in with your Mwendis Agro Trade Google account.","Sign in with Google",signIn);return}
   const em=(u.email||"").toLowerCase();
-  role=!u.emailVerified?null:em===CEO_EMAIL?"ceo":em===BDM_EMAIL?"bdm":null;
+  role=!u.emailVerified?null:em===CEO_EMAIL?"ceo":(em===BDM_EMAIL||em===TEST_EMAIL)?"bdm":null;
   if(!role){gate("Access not permitted",em+" is not authorised to use this tracker.","Sign out",()=>authObj.signOut());return}
   ceoUnlocked=role==="ceo";hideGate();
   let w=document.getElementById("who");if(!w){w=$("div",{id:"who",className:"note"});document.querySelector(".sub").append(w)}
